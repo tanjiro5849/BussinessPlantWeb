@@ -1,12 +1,16 @@
 const router = require('express').Router();
-const multer = require("multer");
-const upload = multer();
 
-const {registerUser, userLogin} = require('../controllers/userController');
+
+const {registerUser, userLogin, getProfile, updateProfile} = require('../controllers/userController');
+const { protect } = require('../middleware/auth');
 const verifyEmail = require('../helpers/verifyEmail');
 
-router.post('/registerUser', registerUser);
+router.post('/register', registerUser);
 router.post('/userLogin', userLogin);
 router.get('/verify-email', verifyEmail);
+
+// Protected routes
+router.get('/profile', protect, getProfile);
+router.put('/profile', protect, updateProfile);
 
 module.exports = router;
