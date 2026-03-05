@@ -1,349 +1,295 @@
 import React from 'react';
+import { 
+  Sprout, 
+  ChevronRight, 
+  ArrowRight, 
+  TrendingUp, 
+  Users, 
+  CircleDollarSign, 
+  FileCheck, 
+  Clock, 
+  ShieldCheck, 
+  Zap,
+  Building2,
+  Utensils,
+  Dumbbell
+} from 'lucide-react';
 
 export default function BusinessPlantLandingPage() {
+  
+  // Dummy navigation handler - replace with your actual router logic (e.g., useNavigate)
   const handleNavigation = (path) => {
     console.log(`Navigating to: ${path}`);
-    alert(`Navigation to ${path} - In production, this would route to the actual page`);
+    // window.location.href = path; 
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm px-6 py-4 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <button onClick={() => handleNavigation('/')} className="flex items-center cursor-pointer group transition-all duration-300 hover:scale-105">
-            <div className="bg-emerald-600 rounded-xl p-2.5 mr-3 group-hover:bg-emerald-700 transition-all duration-300 group-hover:rotate-12 group-hover:shadow-lg">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C12 2 10 4 10 7C10 8.5 10.5 9.5 11 10C11 10 9 10 9 12C9 13.5 9.5 14.5 10 15C10 15 12 16 12 19V22M12 2C12 2 14 4 14 7C14 8.5 13.5 9.5 13 10C13 10 15 10 15 12C15 13.5 14.5 14.5 14 15C14 15 12 16 12 19M8 20C7 20 6 19 6 17.5C6 16 7 15 8 15M16 20C17 20 18 19 18 17.5C18 16 17 15 16 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              </svg>
-            </div>
-            <h1 className="text-xl font-bold text-gray-900">
-              Business<span className="text-emerald-600 group-hover:text-emerald-700 transition-colors duration-300">Plant</span>
-            </h1>
-          </button>
-          
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={() => handleNavigation('/browse-businesses')}
-              className="text-gray-700 hover:text-emerald-600 transition-all duration-300 font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-emerald-600 after:transition-all after:duration-300"
-            >
-              Browse Businesses
-            </button>
-            <button 
-              onClick={() => handleNavigation('/signin')}
-              className="text-gray-700 hover:text-emerald-600 transition-all duration-300 font-medium px-4 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-emerald-600 after:transition-all after:duration-300"
-            >
-              Sign In
-            </button>
-            <button 
-              onClick={() => handleNavigation('/signup')}
-              className="bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700 transition-all duration-300 font-medium hover:shadow-lg hover:scale-105 active:scale-95"
-            >
-              Get Started
-            </button>
-          </div>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-white flex flex-col w-full font-sans antialiased text-slate-900">
+      
       {/* Hero Section */}
-      <section className="bg-gray-50 px-6 py-16">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full mb-6 border border-emerald-100">
-            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C12 2 10 4 10 7C10 8.5 10.5 9.5 11 10C11 10 9 10 9 12C9 13.5 9.5 14.5 10 15C10 15 12 16 12 19V22M12 2C12 2 14 4 14 7C14 8.5 13.5 9.5 13 10C13 10 15 10 15 12C15 13.5 14.5 14.5 14 15C14 15 12 16 12 19M8 20C7 20 6 19 6 17.5C6 16 7 15 8 15M16 20C17 20 18 19 18 17.5C18 16 17 15 16 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-            </svg>
-            <span className="font-medium text-sm">Crowdfunding for Everyone</span>
+      <section className="relative overflow-hidden bg-slate-50 px-6 py-16 md:py-24 flex items-center justify-center w-full">
+        {/* Background Decorative Element */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-100/40 via-transparent to-transparent -z-10" />
+
+        <div className="max-w-6xl mx-auto text-center w-full">
+          <div className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full mb-6 border border-emerald-100 shadow-sm">
+            <Sprout size={18} />
+            <span className="font-semibold text-sm tracking-tight">Crowdfunding for Everyone</span>
           </div>
           
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900 leading-tight">
-            Invest in Real Businesses,
-            <br />
+          <h1 className="text-5xl md:text-7xl font-black mb-6 text-slate-900 leading-[1.1] tracking-tight">
+            Invest in Real Businesses,<br />
             <span className="text-emerald-600">Earn Real Returns</span>
           </h1>
           
-          <p className="text-lg text-gray-600 mb-3 max-w-3xl mx-auto">
-            BusinessPlant connects everyday investors with promising businesses.
-          </p>
-          <p className="text-lg text-gray-600 mb-10 max-w-3xl mx-auto">
-            Fund entrepreneurs, earn interest on loans, and grow together.
+          <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            BusinessPlant connects everyday investors with promising businesses. Fund entrepreneurs, earn interest, and grow together.
           </p>
           
-          <div className="flex items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <button 
-              onClick={() => handleNavigation('/start-investing')}
-              className="bg-emerald-600 text-white px-7 py-3.5 rounded-lg hover:bg-emerald-700 transition-all duration-300 flex items-center gap-2 font-semibold shadow-sm hover:shadow-xl hover:scale-105 active:scale-95 group"
+              onClick={() => handleNavigation('/browse-businesses')}
+              className="w-full sm:w-auto bg-emerald-600 text-white px-8 py-4 rounded-2xl hover:bg-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 font-bold shadow-lg shadow-emerald-200 hover:scale-105 active:scale-95 group text-lg"
             >
               Start Investing
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </button>
             <button 
               onClick={() => handleNavigation('/list-business')}
-              className="bg-white text-gray-900 px-7 py-3.5 rounded-lg border border-gray-300 hover:bg-gray-50 transition-all duration-300 font-semibold hover:border-emerald-600 hover:text-emerald-600 hover:shadow-lg hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto bg-white text-slate-700 px-8 py-4 rounded-2xl border border-slate-200 hover:bg-slate-50 transition-all duration-300 font-bold hover:border-emerald-600 hover:text-emerald-600 hover:shadow-md hover:scale-105 active:scale-95 text-lg"
             >
               List Your Business
             </button>
           </div>
           
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-emerald-600 mb-2">$1M+</div>
-              <div className="text-gray-600 font-medium">Total Funded</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto border-t border-slate-200 pt-12">
+            <div className="flex flex-col items-center">
+              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-1">NPR 100M+</div>
+              <div className="text-slate-500 font-medium uppercase tracking-wider text-xs">Total Funded</div>
             </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-emerald-600 mb-2">500+</div>
-              <div className="text-gray-600 font-medium">Businesses</div>
+            <div className="flex flex-col items-center">
+              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-1">500+</div>
+              <div className="text-slate-500 font-medium uppercase tracking-wider text-xs">Verified Businesses</div>
             </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-emerald-600 mb-2">10K+</div>
-              <div className="text-gray-600 font-medium">Investors</div>
+            <div className="flex flex-col items-center">
+              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-1">10K+</div>
+              <div className="text-slate-500 font-medium uppercase tracking-wider text-xs">Active Investors</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section className="px-6 py-16 bg-white">
+      {/* How It Works */}
+      <section className="px-6 py-20 bg-white w-full">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">How It Works</h2>
-            <p className="text-lg text-gray-600">
-              Whether you're looking to invest or seeking funding, BusinessPlant makes it simple.
-            </p>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black mb-4 text-slate-900">How It Works</h2>
+            <p className="text-lg text-slate-500 max-w-2xl mx-auto">Simple, transparent, and built for growth.</p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">
-            {/* For Investors */}
-            <div className="bg-emerald-50 rounded-2xl p-8 border border-emerald-100 hover:shadow-xl hover:scale-105 transition-all duration-300 hover:border-emerald-300 cursor-pointer group">
-              <div className="flex items-center mb-8">
-                <div className="bg-emerald-100 rounded-xl p-3 mr-3 group-hover:bg-emerald-600 transition-all duration-300 group-hover:scale-110">
-                  <svg className="w-7 h-7 text-emerald-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+            {/* Investors */}
+            <div className="bg-slate-50 rounded-[2rem] p-10 border border-slate-100 hover:shadow-2xl hover:shadow-emerald-900/5 transition-all duration-500 group">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="bg-emerald-600 rounded-2xl p-4 text-white shadow-lg shadow-emerald-200 group-hover:rotate-6 transition-transform">
+                  <CircleDollarSign size={28} />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">For Investors</h3>
+                <h3 className="text-2xl font-black text-slate-900">For Investors</h3>
               </div>
-              
-              <div className="space-y-5">
-                <div className="flex items-start">
-                  <div className="bg-emerald-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    1
+              <div className="space-y-6">
+                {[
+                  "Browse verified business listings",
+                  "Review documents and loan terms",
+                  "Invest any amount you choose",
+                  "Earn monthly interest returns"
+                ].map((step, i) => (
+                  <div key={i} className="flex items-center gap-4">
+                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                      {i + 1}
+                    </span>
+                    <p className="text-slate-600 font-medium">{step}</p>
                   </div>
-                  <p className="text-gray-700 leading-relaxed">Browse verified business listings</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-emerald-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    2
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Review documents and loan terms</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-emerald-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    3
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Invest any amount you choose</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-emerald-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    4
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Earn interest on your investment</p>
-                </div>
+                ))}
               </div>
             </div>
             
-            {/* For Business Owners */}
-            <div className="bg-amber-50 rounded-2xl p-8 border border-amber-100 hover:shadow-xl hover:scale-105 transition-all duration-300 hover:border-amber-300 cursor-pointer group">
-              <div className="flex items-center mb-8">
-                <div className="bg-amber-100 rounded-xl p-3 mr-3 group-hover:bg-amber-600 transition-all duration-300 group-hover:scale-110">
-                  <svg className="w-7 h-7 text-amber-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
+            {/* Business Owners */}
+            <div className="bg-slate-50 rounded-[2rem] p-10 border border-slate-100 hover:shadow-2xl hover:shadow-orange-900/5 transition-all duration-500 group">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="bg-orange-500 rounded-2xl p-4 text-white shadow-lg shadow-orange-200 group-hover:-rotate-6 transition-transform">
+                  <Building2 size={28} />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 group-hover:text-amber-600 transition-colors duration-300">For Business Owners</h3>
+                <h3 className="text-2xl font-black text-slate-900">For Businesses</h3>
               </div>
-              
-              <div className="space-y-5">
-                <div className="flex items-start">
-                  <div className="bg-amber-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    1
+              <div className="space-y-6">
+                {[
+                  "Create your professional profile",
+                  "Upload verification documents",
+                  "Set your own loan terms",
+                  "Receive funding from the community"
+                ].map((step, i) => (
+                  <div key={i} className="flex items-center gap-4">
+                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-sm">
+                      {i + 1}
+                    </span>
+                    <p className="text-slate-600 font-medium">{step}</p>
                   </div>
-                  <p className="text-gray-700 leading-relaxed">Create your business profile</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-amber-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    2
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Upload verification documents</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-amber-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    3
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Set your loan terms and interest rate</p>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-amber-600 text-white rounded-full w-7 h-7 flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0 mt-0.5">
-                    4
-                  </div>
-                  <p className="text-gray-700 leading-relaxed">Receive funding from multiple investors</p>
-                </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Section */}
-      <section className="px-6 py-16 bg-gray-50">
+      {/* Featured Businesses */}
+      <section className="px-6 py-20 bg-slate-50 w-full">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">Why Choose BusinessPlant</h2>
-            <p className="text-lg text-gray-600">
-              We're building a more accessible investment ecosystem
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-black mb-2 text-slate-900">Featured Opportunities</h2>
+              <p className="text-slate-500 font-medium">Hand-picked businesses ready for investment</p>
+            </div>
+            <button 
+              onClick={() => handleNavigation('/browse-businesses')}
+              className="text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-2 transition-all hover:translate-x-1"
+            >
+              View All Businesses <ArrowRight size={20} />
+            </button>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-10">
-            <div className="text-center group cursor-pointer">
-              <div className="bg-emerald-50 rounded-2xl p-5 w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-emerald-100 group-hover:bg-emerald-600 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
-                <svg className="w-10 h-10 text-emerald-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">Verified Businesses</h3>
-              <p className="text-gray-600 leading-relaxed">
-                All businesses upload verification documents for transparency and trust.
-              </p>
-            </div>
-            
-            <div className="text-center group cursor-pointer">
-              <div className="bg-emerald-50 rounded-2xl p-5 w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-emerald-100 group-hover:bg-emerald-600 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
-                <svg className="w-10 h-10 text-emerald-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">Competitive Returns</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Earn interest rates set by businesses, often higher than traditional savings.
-              </p>
-            </div>
-            
-            <div className="text-center group cursor-pointer">
-              <div className="bg-emerald-50 rounded-2xl p-5 w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-emerald-100 group-hover:bg-emerald-600 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
-                <svg className="w-10 h-10 text-emerald-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">Direct Impact</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Your investment directly helps real entrepreneurs grow their businesses.
-              </p>
-            </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <BusinessCard 
+              category="Food & Beverage" 
+              name="GreenLeaf Organics" 
+              desc="Sustainable organic farm delivering fresh produce directly to consumers."
+              progress={56.7}
+              raised="42.5K"
+              goal="75K"
+              interest="8.5"
+              months="24"
+              icon={<Utensils size={40} className="text-emerald-600" />}
+              color="bg-emerald-100"
+            />
+            <BusinessCard 
+              category="Technology" 
+              name="TechRepair Hub" 
+              desc="Professional device repair service with same-day turnaround."
+              progress={56}
+              raised="28K"
+              goal="50K"
+              interest="7.5"
+              months="18"
+              icon={<Zap size={40} className="text-blue-600" />}
+              color="bg-blue-100"
+            />
+            <BusinessCard 
+              category="Health & Wellness" 
+              name="Urban Fitness" 
+              desc="Boutique fitness studio offering personalized training and classes."
+              progress={55.8}
+              raised="67K"
+              goal="120K"
+              interest="8.0"
+              months="36"
+              icon={<Dumbbell size={40} className="text-orange-600" />}
+              color="bg-orange-100"
+            />
           </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="px-6 py-24 bg-white w-full">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-12">
+          <FeatureItem 
+            icon={<ShieldCheck className="text-emerald-600" size={32} />} 
+            title="Verified Businesses"
+            desc="Strict due diligence and document verification for every listing."
+          />
+          <FeatureItem 
+            icon={<TrendingUp className="text-emerald-600" size={32} />} 
+            title="Better Returns"
+            desc="Earn competitive interest rates that beat traditional savings accounts."
+          />
+          <FeatureItem 
+            icon={<Users className="text-emerald-600" size={32} />} 
+            title="Direct Impact"
+            desc="Watch your money fuel local growth and create real-world jobs."
+          />
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="px-6 py-16 bg-white">
+      <section className="px-6 py-20 bg-white w-full">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-emerald-600 rounded-3xl p-12 md:p-16 text-center text-white shadow-lg">
-            <h2 className="text-4xl md:text-5xl font-bold mb-5">Ready to Start Your Journey?</h2>
-            <p className="text-lg md:text-xl mb-8 opacity-95">
-              Join thousands of investors and entrepreneurs on BusinessPlant today.
+          <div className="bg-slate-900 rounded-[3rem] p-12 md:p-20 text-center text-white relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-600/20 blur-[100px] -z-0" />
+            <h2 className="text-4xl md:text-5xl font-black mb-6 relative z-10">Ready to grow your wealth?</h2>
+            <p className="text-lg md:text-xl mb-10 text-slate-400 max-w-xl mx-auto relative z-10">
+              Join 10,000+ investors and start building your business-backed portfolio today.
             </p>
             <button 
               onClick={() => handleNavigation('/signup')}
-              className="inline-flex items-center bg-white text-emerald-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 font-semibold gap-2 shadow-md hover:shadow-2xl hover:scale-110 active:scale-95 group"
+              className="relative z-10 inline-flex items-center bg-emerald-500 text-white px-10 py-5 rounded-2xl hover:bg-emerald-400 transition-all duration-300 font-bold gap-2 shadow-xl shadow-emerald-900/20 hover:scale-105 active:scale-95 group text-lg"
             >
-              Create Free Account
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              Get Started Now
+              <ArrowRight size={22} className="group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         </div>
       </section>
+    </div>
+  );
+}
 
-      {/* Footer */}
-      <footer className="bg-gray-50 border-t border-gray-200 px-6 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-10 mb-10">
-            <div>
-              <div className="flex items-center mb-4">
-                <div className="bg-emerald-600 rounded-xl p-2 mr-3">
-                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C12 2 10 4 10 7C10 8.5 10.5 9.5 11 10C11 10 9 10 9 12C9 13.5 9.5 14.5 10 15C10 15 12 16 12 19V22M12 2C12 2 14 4 14 7C14 8.5 13.5 9.5 13 10C13 10 15 10 15 12C15 13.5 14.5 14.5 14 15C14 15 12 16 12 19M8 20C7 20 6 19 6 17.5C6 16 7 15 8 15M16 20C17 20 18 19 18 17.5C18 16 17 15 16 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900">
-                  Business<span className="text-emerald-600">Plant</span>
-                </h3>
-              </div>
-              <p className="text-gray-600 mb-2 leading-relaxed">
-                Connecting everyday investors with promising businesses.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                Invest in real businesses, earn real returns.
-              </p>
+// Helper Components for cleaner code
+function BusinessCard({ category, name, desc, progress, raised, goal, interest, months, icon, color }) {
+  return (
+    <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+      <div className={`aspect-video ${color} flex items-center justify-center relative`}>
+        <div className="group-hover:scale-110 transition-transform duration-500">{icon}</div>
+      </div>
+      <div className="p-8">
+        <span className="text-xs font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-widest">{category}</span>
+        <h3 className="text-2xl font-black text-slate-900 mt-3 mb-2">{name}</h3>
+        <p className="text-slate-500 text-sm mb-6 line-clamp-2 leading-relaxed">{desc}</p>
+        
+        <div className="space-y-4">
+          <div>
+            <div className="flex justify-between text-xs font-bold text-slate-400 uppercase mb-2">
+              <span>Raised</span>
+              <span className="text-slate-900">NPR {raised} / {goal}</span>
             </div>
-            
-            <div>
-              <h4 className="font-bold text-gray-900 mb-4">Platform</h4>
-              <div className="space-y-3">
-                <button 
-                  onClick={() => handleNavigation('/browse-businesses')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  Browse Businesses
-                </button>
-                <button 
-                  onClick={() => handleNavigation('/list-business')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  List Your Business
-                </button>
-                <button 
-                  onClick={() => handleNavigation('/dashboard')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  Dashboard
-                </button>
-              </div>
-            </div>
-            
-            <div>
-              <h4 className="font-bold text-gray-900 mb-4">Support</h4>
-              <div className="space-y-3">
-                <button 
-                  onClick={() => handleNavigation('/help-center')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  Help Center
-                </button>
-                <button 
-                  onClick={() => handleNavigation('/terms-of-service')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  Terms of Service
-                </button>
-                <button 
-                  onClick={() => handleNavigation('/privacy-policy')}
-                  className="block text-gray-600 hover:text-emerald-600 transition-all duration-300 text-left hover:translate-x-2"
-                >
-                  Privacy Policy
-                </button>
-              </div>
+            <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div className="bg-emerald-500 h-full rounded-full transition-all duration-1000" style={{width: `${progress}%`}}></div>
             </div>
           </div>
           
-          <div className="border-t border-gray-300 pt-8 text-center text-gray-600">
-            © 2026 BusinessPlant. All rights reserved.
+          <div className="flex justify-between items-center pt-4 border-t border-slate-50">
+            <div className="flex items-center gap-1.5 text-emerald-600 font-black">
+              <TrendingUp size={16} />
+              <span>{interest}% Int.</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-slate-400 font-bold text-sm">
+              <Clock size={16} />
+              <span>{months} Mo.</span>
+            </div>
           </div>
         </div>
-      </footer>
+      </div>
+    </div>
+  );
+}
+
+function FeatureItem({ icon, title, desc }) {
+  return (
+    <div className="flex flex-col items-center text-center group">
+      <div className="mb-6 p-5 bg-slate-50 rounded-3xl border border-slate-100 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-emerald-200 transition-all duration-300">
+        {icon}
+      </div>
+      <h3 className="text-xl font-black mb-3 text-slate-900">{title}</h3>
+      <p className="text-slate-500 leading-relaxed font-medium">{desc}</p>
     </div>
   );
 }
